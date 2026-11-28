@@ -1,0 +1,7 @@
+
+function lightbox(src){const box=document.querySelector('.lightbox');if(!box)return;box.querySelector('img').src=src;box.classList.add('open')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-zoom]');if(b){lightbox(b.dataset.zoom)}if(e.target.closest('.lightbox,.lightbox .close')){document.querySelector('.lightbox')?.classList.remove('open')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelector('.lightbox')?.classList.remove('open')});
+function header(active){return `<header class="site-header"><a class="brand" href="index.html">Kē Shi</a><nav class="nav"><a class="${active==='works'?'active':''}" href="works.html">Works</a><a class="${active==='sketches'?'active':''}" href="sketches.html">Sketches</a><a class="${active==='exhibitions'?'active':''}" href="exhibitions.html">Exhibitions</a><a class="${active==='about'?'active':''}" href="about.html">About</a></nav></header>`}
+function footer(){return `<footer><span>© Kē Shi</span><span>Conscious Being · Artist Portfolio</span></footer><div class="lightbox"><span class="close">×</span><img alt="Artwork enlarged"></div>`}
+function workCard(w){return `<article class="work-card"><button data-zoom="${w.image}" aria-label="Enlarge ${w.title}"><img src="${w.image}" alt="${w.title}" loading="lazy"></button><h3>${w.title}</h3><div class="meta">${w.year} · ${w.medium}<br>${w.size}</div></article>`}
